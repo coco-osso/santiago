@@ -29,13 +29,19 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}
 .lang{border:1px solid var(--gold);color:var(--hero-ink);background:none;border-radius:99px;padding:6px 14px;font:500 .75rem var(--sans);letter-spacing:.12em;cursor:pointer;min-height:44px}
 .burger{display:none;background:none;border:0;color:var(--hero-ink);font-size:1.6rem;min-width:44px;min-height:44px;cursor:pointer}
 @media(max-width:860px){.burger{display:block}nav{position:fixed;inset:0;background:var(--hero);flex-direction:column;justify-content:center;gap:18px;transform:translateY(-100%);transition:transform .5s cubic-bezier(.7,0,.2,1)}nav.open{transform:none}nav a{font-size:1.1rem}header{z-index:70}}
-.hero{position:relative;min-height:100svh;background:radial-gradient(120% 90% at 70% 20%,#2b2016 0%,var(--hero) 60%);color:var(--hero-ink);display:grid;place-items:center;text-align:center;overflow:hidden}
+.hero{--t:min(88vw,68svh,680px);--d:calc(var(--t)*.8);position:relative;min-height:100svh;background:radial-gradient(120% 90% at 70% 20%,#2b2016 0%,var(--hero) 60%);color:var(--hero-ink);display:grid;place-items:center;text-align:center;overflow:hidden}
 #strings{position:absolute;inset:0;width:100%;height:100%}
-.hero-in{position:relative;padding:0 20px;pointer-events:none}
-.kicker{font-size:.8rem;letter-spacing:.38em;text-transform:uppercase;color:#d9a548;margin:0 0 18px}
-h1{font:400 clamp(2.8rem,9vw,7rem)/.98 var(--serif);margin:0;letter-spacing:-.01em}
+.hole{position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+background:radial-gradient(circle at 50% 45%,#0a0705 0%,#040302 62%,#000 100%);
+border:2px solid rgba(217,165,72,.55);
+box-shadow:inset 0 0 calc(var(--d)*.12) #000,0 0 0 calc(var(--d)*.018) rgba(217,165,72,.09),0 0 calc(var(--d)*.25) rgba(0,0,0,.75)}
+.hole::before{content:"";position:absolute;inset:calc(var(--d)*-.045);border-radius:50%;border:1px solid rgba(217,165,72,.3)}
+.hole::after{content:"";position:absolute;inset:calc(var(--d)*.03);border-radius:50%;border:1px solid rgba(217,165,72,.16)}
+.hero-in{position:relative;padding:0;pointer-events:none;text-shadow:0 0 10px rgba(0,0,0,.95),0 0 24px rgba(0,0,0,.9)}
+.kicker{font-size:clamp(.6rem,calc(var(--t)*.021),.8rem);letter-spacing:.34em;text-transform:uppercase;color:#d9a548;margin:0 0 calc(var(--t)*.025)}
+h1{font:400 calc(var(--t)*.105)/.98 var(--serif);margin:0;letter-spacing:-.01em}
 h1 em{display:block;font-style:italic;color:#d9a548}
-.hero p.sub{max-width:34ch;margin:26px auto 34px;color:#cdbfa8}
+.hero p.sub{max-width:calc(var(--t)*.6);font-size:clamp(.8rem,calc(var(--t)*.026),1rem);margin:calc(var(--t)*.03) auto calc(var(--t)*.04);color:#cdbfa8}
 .btn{pointer-events:auto;display:inline-block;padding:14px 30px;border:1px solid #d9a548;color:#f3ead9;text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;border-radius:2px;transition:background .3s,color .3s,transform .3s}
 .btn:hover{background:#d9a548;color:#14100c;transform:translateY(-2px)}
 .scroll{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;width:1px;height:56px;background:linear-gradient(#d9a548,transparent);animation:drip 2.2s infinite}
@@ -78,7 +84,7 @@ footer a{margin:0 8px}
 </head>
 <body>
 <header id="hd">
-  <a class="logo" href="#inicio">S. Molina Gimbernat</a>
+  <a class="logo" href="#inicio">Santiago Molina Gimbernat</a>
   <button class="burger" id="bg" aria-label="Abrir menú" aria-expanded="false">☰</button>
   <nav id="nv">
     <a href="#bio" data-t="nav1">Biografía</a>
@@ -93,6 +99,7 @@ footer a{margin:0 8px}
 
 <main>
 <div class="hero" id="inicio">
+  <div class="hole" id="hole" aria-hidden="true"></div>
   <canvas id="strings" aria-hidden="true"></canvas>
   <div class="hero-in">
     <p class="kicker" data-t="kick">Guitarra clásica</p>
@@ -121,8 +128,8 @@ footer a{margin:0 8px}
   <p class="eyebrow rv" data-t="nav2">Proyectos</p>
   <h2 class="rv" data-t="prH">Escenario y colaboración</h2>
   <div class="cards">
-    <a class="card rv" href="https://www.molinaguitarduo.de/"><span>Dúo</span><h3>Molina Guitar Duo</h3><p>Dos guitarras, un solo pulso. Conoce el proyecto en su propia web.</p></a>
-    <a class="card rv" href="#contacto"><span data-t="rec">Recitales</span><h3 data-t="recH">Conciertos y eventos</h3><p data-t="recP">Programas a medida para salas, festivales y celebraciones.</p></a>
+    <a class="card rv" href="https://www.molinaguitarduo.de/"><span data-t="duo">Dúo</span><h3>Molina Guitar Duo</h3><p data-t="duP">Dos guitarras, un solo pulso. Conoce el proyecto en su propia web.</p></a>
+    <a class="card rv" href="#galeria"><span data-t="rec">Recitales</span><h3 data-t="recH">Conciertos y eventos</h3><p data-t="recP">Programas a medida para salas, festivales y celebraciones.</p></a>
   </div>
 </div></section>
 
@@ -133,7 +140,7 @@ footer a{margin:0 8px}
     <p data-t="clP">Clases individuales para todos los niveles: técnica, repertorio, lectura y preparación de pruebas o conciertos. Indica nivel y objetivos al escribir.</p>
     <a class="btn" style="color:var(--ink);border-color:var(--gold)" href="#contacto" data-t="book">Reservar una clase</a>
   </div>
-  <div class="ph rv" role="img" aria-label="Imagen de clases (sustituir por foto)">Clases · foto en el aula o con el alumno</div>
+  <div class="ph rv" role="img" aria-label="Imagen de clases (sustituir por foto)" data-t="clPh">Clases · foto en el aula o con el alumno</div>
 </div></section>
 
 <section id="agenda" class="alt"><div class="wrap">
@@ -146,8 +153,8 @@ footer a{margin:0 8px}
   <table class="ev">
     <thead><tr><th data-t="th1">Fecha</th><th data-t="th2">Lugar</th><th data-t="th3">Evento</th></tr></thead>
     <tbody>
-      <tr data-date="2027-01-16"><td class="d"></td><td>Ciudad · Sala (por confirmar)</td><td>Recital de guitarra clásica</td></tr>
-      <tr data-date="2027-02-20"><td class="d"></td><td>Ciudad · Sala (por confirmar)</td><td>Recital de guitarra clásica</td></tr>
+      <tr data-date="2027-01-16"><td class="d"></td><td data-t="evL">Ciudad · Sala (por confirmar)</td><td data-t="evN">Recital de guitarra clásica</td></tr>
+      <tr data-date="2027-02-20"><td class="d"></td><td data-t="evL">Ciudad · Sala (por confirmar)</td><td data-t="evN">Recital de guitarra clásica</td></tr>
     </tbody>
   </table>
   <p id="noev" data-t="noev" hidden>Pronto habrá nuevas fechas.</p>
@@ -171,14 +178,14 @@ footer a{margin:0 8px}
 </div></section>
 </main>
 <footer>© Santiago Molina Gimbernat ·
-  <a href="https://www.santiagomolinagimbernat.com/about/">Aviso legal</a>
-  <a href="https://www.santiagomolinagimbernat.com/j/privacy">Privacidad</a>
+  <a href="https://www.santiagomolinagimbernat.com/about/" data-t="legal">Aviso legal</a>
+  <a href="https://www.santiagomolinagimbernat.com/j/privacy" data-t="priv">Privacidad</a>
 </footer>
 
 <script>
 (function(){
-var T={es:{nav1:"Biografía",nav2:"Proyectos",nav3:"Clases",nav4:"Galería",nav5:"Contacto",nav6:"Agenda",agH:"Próximos eventos",th1:"Fecha",th2:"Lugar",th3:"Evento",noev:"Pronto habrá nuevas fechas.",kick:"Guitarra clásica",sub:"Música que vibra en cada cuerda.",cta:"Descubrir",hint:"Roza las cuerdas",bioH:"Una vida dedicada a la guitarra",bioP:"Guitarrista clásico mexicano-español, graduado con honores de la prestigiosa Universität Mozarteum de Salzburgo. Reconocido por su versatilidad como solista, arreglista y pedagogo, ha llevado la música de cámara y el repertorio mexicano —con especial énfasis en la obra de Manuel M. Ponce— a escenarios y festivales de América y Europa. Es cofundador del aclamado Molina Guitar Duo y docente en Alemania en la Universidad de Augsburgo y la Escuela Estatal de Música de Neu-Ulm.",prH:"Escenario y colaboración",rec:"Recitales",recH:"Conciertos y eventos",recP:"Programas a medida para salas, festivales y celebraciones.",clH:"Aprende con oído, técnica y calma",book:"Reservar una clase",gaH:"Momentos en escena",coH:"Hablemos de música",coP:"Para conciertos, clases o colaboraciones.",coL:"Escríbeme por WhatsApp"},
-de:{nav1:"Biografie",nav2:"Projekte",nav3:"Unterricht",nav4:"Galerie",nav5:"Kontakt",nav6:"Termine",agH:"Nächste Veranstaltungen",th1:"Datum",th2:"Ort",th3:"Veranstaltung",noev:"Bald gibt es neue Termine.",kick:"Klassische Gitarre",sub:"Musik, die in jeder Saite schwingt.",cta:"Entdecken",hint:"Berühre die Saiten",bioH:"Ein Leben für die Gitarre",bioP:"Mexikanisch-spanischer klassischer Gitarrist, mit Auszeichnung am renommierten Mozarteum Salzburg graduiert. Bekannt für seine Vielseitigkeit als Solist, Arrangeur und Pädagoge, hat er Kammermusik und das mexikanische Repertoire – mit besonderem Schwerpunkt auf dem Werk von Manuel M. Ponce – auf Bühnen und Festivals in Amerika und Europa aufgeführt. Er ist Mitbegründer des gefeierten Molina Guitar Duo und unterrichtet in Deutschland an der Universität Augsburg und an der Staatlichen Musikschule Neu-Ulm.",prH:"Bühne und Zusammenarbeit",rec:"Konzerte",recH:"Konzerte und Veranstaltungen",recP:"Maßgeschneiderte Programme für Säle, Festivals und Feiern.",clH:"Lernen mit Gehör, Technik und Ruhe",book:"Unterricht buchen",gaH:"Momente auf der Bühne",coH:"Sprechen wir über Musik",coP:"Für Konzerte, Unterricht oder Zusammenarbeit.",coL:"Per WhatsApp schreiben"}};
+var T={es:{nav1:"Biografía",nav2:"Proyectos",nav3:"Clases",nav4:"Galería",nav5:"Contacto",nav6:"Agenda",agH:"Próximos eventos",th1:"Fecha",th2:"Lugar",th3:"Evento",noev:"Pronto habrá nuevas fechas.",kick:"Guitarra clásica",sub:"Música que vibra en cada cuerda.",cta:"Descubrir",hint:"Roza las cuerdas",bioH:"Una vida dedicada a la guitarra",bioP:"Guitarrista clásico mexicano-español, graduado con honores de la prestigiosa Universität Mozarteum de Salzburgo. Reconocido por su versatilidad como solista, arreglista y pedagogo, ha llevado la música de cámara y el repertorio mexicano —con especial énfasis en la obra de Manuel M. Ponce— a escenarios y festivales de América y Europa. Es cofundador del aclamado Molina Guitar Duo y docente en Alemania en la Universidad de Augsburgo y la Escuela Estatal de Música de Neu-Ulm.",prH:"Escenario y colaboración",rec:"Recitales",recH:"Conciertos y eventos",recP:"Programas a medida para salas, festivales y celebraciones.",clH:"Aprende con oído, técnica y calma",book:"Reservar una clase",gaH:"Momentos en escena",coH:"Hablemos de música",coP:"Para conciertos, clases o colaboraciones.",coL:"Escríbeme por WhatsApp",clP:"Clases individuales para todos los niveles: técnica, repertorio, lectura y preparación de pruebas o conciertos. Indica nivel y objetivos al escribir.",duo:"Dúo",duP:"Dos guitarras, un solo pulso. Conoce el proyecto en su propia web.",evL:"Ciudad · Sala (por confirmar)",evN:"Recital de guitarra clásica",legal:"Aviso legal",priv:"Privacidad",clPh:"Clases · foto en el aula o con el alumno"},
+de:{nav1:"Biografie",nav2:"Projekte",nav3:"Unterricht",nav4:"Galerie",nav5:"Kontakt",nav6:"Termine",agH:"Nächste Veranstaltungen",th1:"Datum",th2:"Ort",th3:"Veranstaltung",noev:"Bald gibt es neue Termine.",kick:"Klassische Gitarre",sub:"Musik, die in jeder Saite schwingt.",cta:"Entdecken",hint:"Berühre die Saiten",bioH:"Ein Leben für die Gitarre",bioP:"Mexikanisch-spanischer klassischer Gitarrist, mit Auszeichnung am renommierten Mozarteum Salzburg graduiert. Bekannt für seine Vielseitigkeit als Solist, Arrangeur und Pädagoge, hat er Kammermusik und das mexikanische Repertoire – mit besonderem Schwerpunkt auf dem Werk von Manuel M. Ponce – auf Bühnen und Festivals in Amerika und Europa aufgeführt. Er ist Mitbegründer des gefeierten Molina Guitar Duo und unterrichtet in Deutschland an der Universität Augsburg und an der Staatlichen Musikschule Neu-Ulm.",prH:"Bühne und Zusammenarbeit",rec:"Konzerte",recH:"Konzerte und Veranstaltungen",recP:"Maßgeschneiderte Programme für Säle, Festivals und Feiern.",clH:"Lernen mit Gehör, Technik und Ruhe",book:"Unterricht buchen",gaH:"Momente auf der Bühne",coH:"Sprechen wir über Musik",coP:"Für Konzerte, Unterricht oder Zusammenarbeit.",coL:"Per WhatsApp schreiben",clP:"Einzelunterricht für alle Niveaus: Technik, Repertoire, Notenlesen und Vorbereitung auf Prüfungen oder Konzerte. Bitte gib beim Schreiben Niveau und Ziele an.",duo:"Duo",duP:"Zwei Gitarren, ein Puls. Entdecke das Projekt auf der eigenen Website.",evL:"Stadt · Saal (wird noch bestätigt)",evN:"Konzert für klassische Gitarre",legal:"Impressum",priv:"Datenschutz",clPh:"Unterricht · Foto im Unterrichtsraum oder mit dem Schüler"}};
 var lang="es",lg=document.getElementById("lg");
 function fmt(){var now=new Date();now.setHours(0,0,0,0);document.querySelectorAll("#agenda tbody tr").forEach(function(r){var d=new Date(r.dataset.date+"T00:00:00");r.hidden=d<now;r.querySelector(".d").textContent=d.toLocaleDateString(lang==="es"?"es-ES":"de-DE",{day:"numeric",month:"long",year:"numeric"})});document.getElementById("noev").hidden=!!document.querySelector("#agenda tbody tr:not([hidden])")}
 fmt();
@@ -193,19 +200,19 @@ document.querySelectorAll(".rv").forEach(function(e,i){e.style.transitionDelay=(
 var links=[].slice.call(nv.querySelectorAll("a")),so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})})},{rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll("section").forEach(function(s){so.observe(s)});
 /* cuerdas: quietas hasta que se rozan */
-var c=document.getElementById("strings"),x=c.getContext("2d"),W,H,dpr=devicePixelRatio||1,n=6,S=[],rm=matchMedia("(prefers-reduced-motion:reduce)").matches,run=false,last=null,hint=document.querySelector(".hint");
+var hole=document.getElementById("hole"),gap=12,c=document.getElementById("strings"),x=c.getContext("2d"),W,H,dpr=devicePixelRatio||1,n=6,S=[],rm=matchMedia("(prefers-reduced-motion:reduce)").matches,run=false,last=null,hint=document.querySelector(".hint");
 function curve(s,tau,env,sg){x.beginPath();for(var px=0;px<=W;px+=10){var y=0;if(env>0){for(var k=1;k<=3;k++)y+=s.A[k-1]*Math.sin(k*Math.PI*px/W)*Math.cos(k*s.f*tau)}y=s.y+sg*y*env;px?x.lineTo(px,y):x.moveTo(px,y)}x.stroke()}
 function draw(now){x.clearRect(0,0,W,H);S.forEach(function(s){var tau=s.on?(now-s.t0)/1000:0,env=s.on?Math.exp(-tau/s.d):0;if(s.on&&env<.02){s.on=false;env=0}
 x.lineWidth=(1+(n-s.i)*.25)*dpr;x.strokeStyle="rgba(217,165,72,"+(.3+s.i*.07)+")";curve(s,tau,env,1);
 if(env>0){x.strokeStyle="rgba(217,165,72,"+(.05+.14*env)+")";curve(s,tau,env,-1)}})}
 function loop(now){draw(now);if(S.some(function(s){return s.on}))requestAnimationFrame(loop);else run=false}
-function rs(){dpr=devicePixelRatio||1;W=c.width=c.offsetWidth*dpr;H=c.height=c.offsetHeight*dpr;S=[];for(var i=0;i<n;i++)S.push({y:H*(.2+i*.12),f:2*Math.PI*(3+i*.9),d:1.1+(n-i)*.3,A:[0,0,0],t0:0,on:false,i:i});draw(0)}
-function pluck(s,px,amp){var p=Math.min(.92,Math.max(.08,px/W));amp=Math.min(amp,22*dpr);if(rm)amp*=.4;s.A=[1,2,3].map(function(k){return amp*Math.sin(k*Math.PI*p)/k});s.t0=performance.now();s.on=true;if(hint)hint.style.opacity="0";if(!run){run=true;requestAnimationFrame(loop)}}
+function rs(){dpr=devicePixelRatio||1;W=c.width=c.offsetWidth*dpr;H=c.height=c.offsetHeight*dpr;S=[];gap=(hole.clientWidth/(n-1))*dpr;for(var i=0;i<n;i++)S.push({y:H/2+(i-(n-1)/2)*gap,f:2*Math.PI*(3+i*.9),d:.8+(n-i)*.22,A:[0,0,0],t0:0,on:false,i:i});draw(0)}
+function pluck(s,px,amp){var p=Math.min(.92,Math.max(.08,px/W));amp=Math.min(amp*.45,8*dpr,gap*.8);if(rm)amp*=.4;s.A=[1,2,3].map(function(k){return amp*Math.sin(k*Math.PI*p)/k});s.t0=performance.now();s.on=true;if(hint)hint.style.opacity="0";if(!run){run=true;requestAnimationFrame(loop)}}
 function pos(e){var r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*dpr,y:(e.clientY-r.top)*dpr}}
 var hero=c.parentNode;
 hero.addEventListener("pointermove",function(e){var p=pos(e);if(last&&last.y!==p.y){S.forEach(function(s){if((last.y-s.y)*(p.y-s.y)<=0)pluck(s,p.x,6*dpr+Math.abs(p.y-last.y)*.7)})}last=p});
 hero.addEventListener("pointerleave",function(){last=null});
-hero.addEventListener("pointerdown",function(e){var p=pos(e);last=p;S.forEach(function(s){if(Math.abs(p.y-s.y)<28*dpr)pluck(s,p.x,16*dpr)})});
+hero.addEventListener("pointerdown",function(e){var p=pos(e);last=p;S.forEach(function(s){if(Math.abs(p.y-s.y)<Math.max(gap*.9,12*dpr))pluck(s,p.x,16*dpr)})});
 rs();addEventListener("resize",rs);
 })();
 </script>
